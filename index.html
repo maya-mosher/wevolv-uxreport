@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeVolv UX Research Report, v5</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ─── VARIABLES ─────────────────────────────────────────── */
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --purple: #8b5cf6;
+  --purple-glow: #a78bfa;
+  --purple-dim: #6d3fdb;
+  --red: #ef4444;
+  --white: #f4f4f6;
+  --gray: #9ca3af;
+  --gray-dim: #6b7280;
+  --border: rgba(139,92,246,0.18);
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* ─── RESET ─────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--bg); color: var(--white); font-family: var(--font-body); font-size: 15px; line-height: 1.75; }
+
+/* ─── PAGE ───────────────────────────────────────────────── */
+.page {
+  width: 860px;
+  min-height: 1100px;
+  margin: 0 auto 4px;
+  padding: 72px 76px 96px;
+  position: relative;
+  background: var(--bg);
+  page-break-after: always;
+}
+.page::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--purple-dim), var(--purple-glow), var(--purple-dim), transparent);
+}
+.page-number {
+  position: absolute; bottom: 34px; right: 76px;
+  font-family: var(--font-display); font-size: 11px; color: var(--gray-dim); letter-spacing: 0.12em;
+}
+.page-footer-brand {
+  position: absolute; bottom: 34px; left: 76px;
+  font-family: var(--font-display); font-size: 11px; color: var(--gray-dim); letter-spacing: 0.12em;
+}
+
+/* ─── COVER ──────────────────────────────────────────────── */
+.cover-page {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: 1100px; position: relative; overflow: hidden; background: var(--bg);
+  padding: 100px 80px;
+}
+.cover-page::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 300px;
+  background: linear-gradient(180deg, rgba(109,63,219,0.07) 0%, rgba(139,92,246,0.11) 50%, rgba(109,63,219,0.04) 100%);
+  pointer-events: none;
+}
+.cover-page::before {
+  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--purple-dim), var(--purple-glow), transparent);
+}
+.cover-eyebrow {
+  font-family: var(--font-display); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--purple); margin-bottom: 22px;
+}
+.cover-title {
+  font-family: var(--font-display); font-size: 54px; font-weight: 800;
+  color: var(--white); line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 24px;
+}
+.cover-subtitle {
+  font-family: var(--font-body); font-size: 17px; color: var(--gray);
+  font-weight: 300; font-style: italic; max-width: 460px; line-height: 1.65; margin-bottom: 48px;
+}
+.cover-line { width: 60px; height: 3px; background: var(--purple-glow); box-shadow: 0 0 12px rgba(139,92,246,0.8); margin-bottom: 40px; border-radius: 2px; }
+.cover-meta { display: flex; flex-direction: column; gap: 6px; }
+.cover-meta-item { font-family: var(--font-body); font-size: 13px; color: var(--gray-dim); }
+.cover-meta-item strong { color: var(--gray); font-weight: 500; }
+.cover-bottom {
+  position: absolute; bottom: 56px; left: 80px; right: 80px;
+  display: flex; justify-content: space-between; align-items: flex-end;
+}
+.cover-confidential {
+  font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gray-dim);
+}
+
+/* ─── DIVIDER PAGES ──────────────────────────────────────── */
+.divider-page {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: 1100px; position: relative; overflow: hidden; background: var(--bg);
+  padding: 100px 80px;
+}
+.divider-page::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 340px;
+  background: linear-gradient(180deg, rgba(109,63,219,0.08) 0%, rgba(139,92,246,0.12) 50%, rgba(109,63,219,0.04) 100%);
+  pointer-events: none;
+}
+.divider-page::before {
+  content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--purple-dim), var(--purple-glow), transparent);
+}
+.divider-section-num {
+  font-family: var(--font-display); font-size: 110px; font-weight: 800;
+  color: rgba(139,92,246,0.08); line-height: 1; margin-bottom: -14px; letter-spacing: -0.05em;
+}
+.divider-label {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--purple); margin-bottom: 18px;
+}
+.divider-title {
+  font-family: var(--font-display); font-size: 46px; font-weight: 800;
+  color: var(--white); line-height: 1.05; letter-spacing: -0.02em; max-width: 520px; margin-bottom: 26px;
+}
+.divider-subtitle {
+  font-family: var(--font-body); font-size: 16px; color: var(--gray);
+  font-weight: 300; font-style: italic; max-width: 440px; line-height: 1.65;
+}
+.divider-line { width: 60px; height: 3px; background: var(--purple-glow); box-shadow: 0 0 12px rgba(139,92,246,0.8); margin-bottom: 26px; border-radius: 2px; }
+
+/* ─── TYPOGRAPHY ─────────────────────────────────────────── */
+h2 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; color: var(--white); margin-bottom: 8px; }
+h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--purple-glow); margin-bottom: 10px; letter-spacing: 0.03em; }
+h4 { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--gray); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+p { color: #d1d5db; margin-bottom: 14px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--white); font-weight: 500; }
+
+.section-label {
+  font-family: var(--font-display); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase; color: var(--purple); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--purple-dim), transparent); }
+
+.section-summary {
+  font-family: var(--font-body); font-size: 14px; color: var(--gray);
+  font-style: italic; font-weight: 300; border-left: 2px solid rgba(139,92,246,0.3);
+  padding-left: 16px; margin-bottom: 28px; line-height: 1.6;
+}
+
+/* ─── COMPONENTS ─────────────────────────────────────────── */
+
+/* Thesis / callout box */
+.thesis-box {
+  background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(109,63,219,0.08));
+  border: 1px solid rgba(139,92,246,0.35); border-radius: 10px;
+  padding: 28px 32px; margin: 28px 0;
+}
+.thesis-box-label {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--purple); margin-bottom: 10px;
+}
+.thesis-box p {
+  font-family: var(--font-display); font-size: 17px; font-weight: 600;
+  color: var(--white); line-height: 1.45; margin-bottom: 0;
+}
+
+/* Insight card */
+.insight-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 26px 28px; margin-bottom: 24px;
+}
+.insight-num {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase; color: var(--purple); margin-bottom: 6px;
+}
+.insight-title {
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  color: var(--white); margin-bottom: 10px; line-height: 1.25;
+}
+.insight-body { font-size: 14px; color: #d1d5db; margin-bottom: 14px; line-height: 1.7; }
+.insight-evidence-label {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-dim); margin-bottom: 8px;
+}
+.insight-quote {
+  border-left: 2px solid var(--purple-glow); padding: 10px 16px;
+  font-style: italic; font-size: 14px; color: var(--gray); line-height: 1.6;
+  background: rgba(139,92,246,0.06); border-radius: 0 6px 6px 0; margin-top: 4px;
+}
+.insight-quote cite {
+  display: block; font-style: normal; font-size: 12px;
+  color: var(--gray-dim); margin-top: 6px; font-family: var(--font-display); letter-spacing: 0.06em;
+}
+
+/* Key insight callout */
+.key-insight {
+  background: rgba(139,92,246,0.07); border: 1px solid rgba(139,92,246,0.25);
+  border-radius: 8px; padding: 18px 22px; margin: 22px 0;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.key-insight-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.key-insight p { font-size: 14px; color: #d1d5db; margin: 0; line-height: 1.65; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13.5px; }
+th {
+  font-family: var(--font-display); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--purple);
+  padding: 10px 14px; text-align: left;
+  border-bottom: 1px solid rgba(139,92,246,0.3); background: rgba(139,92,246,0.06);
+}
+td {
+  padding: 11px 14px; color: #d1d5db;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr.highlight-row td { background: rgba(139,92,246,0.1); color: var(--white); }
+tr.highlight-row td:first-child { font-weight: 600; color: var(--purple-glow); }
+
+/* Methods grid */
+.methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; }
+.method-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 20px 22px;
+}
+.method-card-icon { font-size: 22px; margin-bottom: 10px; }
+.method-card h4 { color: var(--purple-glow); font-size: 12px; margin-bottom: 8px; }
+.method-card ul { padding-left: 0; list-style: none; }
+.method-card ul li {
+  font-size: 13.5px; color: var(--gray); padding: 3px 0;
+  padding-left: 14px; position: relative;
+}
+.method-card ul li::before {
+  content: "→"; position: absolute; left: 0; color: var(--purple); font-size: 11px;
+}
+
+/* Recommendation card */
+.rec-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 26px 28px; margin-bottom: 22px;
+}
+.rec-num {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.25em; text-transform: uppercase; color: var(--purple); margin-bottom: 4px;
+}
+.rec-title {
+  font-family: var(--font-display); font-size: 19px; font-weight: 700;
+  color: var(--white); margin-bottom: 12px; line-height: 1.2;
+}
+.rec-what { font-size: 14px; color: #d1d5db; margin-bottom: 14px; line-height: 1.7; }
+.rec-why-label {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-dim); margin-bottom: 6px;
+}
+.rec-why { font-size: 13.5px; color: var(--gray); font-style: italic; margin-bottom: 12px; }
+.rec-link-label {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-dim); margin-bottom: 6px;
+}
+.rec-link { font-size: 13px; color: var(--purple-glow); }
+.rec-arrow { color: var(--purple); font-size: 12px; }
+.rec-sub-items { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.rec-sub-item {
+  flex: 1; min-width: 160px; background: rgba(139,92,246,0.07);
+  border: 1px solid rgba(139,92,246,0.18); border-radius: 6px; padding: 12px 14px;
+}
+.rec-sub-item h4 { color: var(--purple); font-size: 10px; margin-bottom: 4px; }
+.rec-sub-item p { font-size: 12.5px; color: var(--gray); margin: 0; }
+
+/* Journey stage strip */
+.journey-strip {
+  display: flex; align-items: stretch; margin: 24px 0; gap: 0;
+  border: 1px solid rgba(139,92,246,0.2); border-radius: 10px; overflow: hidden;
+}
+.journey-stage {
+  flex: 1; padding: 18px 14px; text-align: center;
+  background: var(--surface); border-right: 1px solid rgba(139,92,246,0.15);
+  position: relative;
+}
+.journey-stage:last-child { border-right: none; }
+.journey-stage.active { background: rgba(139,92,246,0.1); }
+.journey-stage-num {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); margin-bottom: 6px;
+}
+.journey-stage-icon { font-size: 20px; margin-bottom: 6px; }
+.journey-stage-label { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--white); line-height: 1.25; }
+.journey-stage-note { font-size: 11.5px; color: var(--gray); margin-top: 4px; line-height: 1.4; }
+
+/* Assumption table styles handled by main table styles */
+.assumption-finding { color: #86efac; font-size: 13px; }
+.assumption-label { color: var(--gray-dim); font-size: 11px; font-family: var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* Persona card */
+.persona-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 28px 30px;
+}
+.persona-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 22px; }
+.persona-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-dim), var(--purple));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+}
+.persona-name {
+  font-family: var(--font-display); font-size: 22px; font-weight: 700;
+  color: var(--white); line-height: 1.1;
+}
+.persona-role { font-size: 13.5px; color: var(--purple-glow); margin-top: 4px; }
+.persona-quote {
+  font-style: italic; font-size: 15px; color: var(--gray);
+  border-left: 2px solid var(--purple); padding-left: 16px; margin-bottom: 22px; line-height: 1.6;
+}
+.persona-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.persona-field { }
+.persona-field-label {
+  font-family: var(--font-display); font-size: 9px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--purple); margin-bottom: 6px;
+}
+.persona-field ul { list-style: none; padding: 0; }
+.persona-field ul li { font-size: 13px; color: var(--gray); padding: 2px 0; padding-left: 12px; position: relative; }
+.persona-field ul li::before { content: "·"; position: absolute; left: 0; color: var(--purple); }
+
+/* Traceability table */
+.trace-table td:first-child { color: var(--purple-glow); font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+
+/* Positioning map */
+.pos-map {
+  position: relative; height: 220px; margin: 24px 0;
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden;
+  background: var(--surface);
+}
+.pos-map-x-label, .pos-map-y-label {
+  position: absolute; font-family: var(--font-display); font-size: 10px;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-dim);
+}
+.pos-map-x-label { bottom: 10px; left: 50%; transform: translateX(-50%); }
+.pos-map-y-label.left { left: 10px; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+.pos-map-y-label.right { right: 10px; top: 50%; transform: translateY(-50%) rotate(90deg); }
+.pos-map-center-h {
+  position: absolute; left: 5%; right: 5%; top: 50%;
+  border-top: 1px dashed rgba(255,255,255,0.1);
+}
+.pos-map-center-v {
+  position: absolute; top: 5%; bottom: 5%; left: 50%;
+  border-left: 1px dashed rgba(255,255,255,0.1);
+}
+.pos-dot {
+  position: absolute; font-family: var(--font-display); font-size: 11px;
+  font-weight: 700; color: var(--white);
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.pos-dot .dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--gray-dim);
+}
+.pos-dot.wevolv .dot {
+  background: var(--purple-glow); box-shadow: 0 0 10px rgba(167,139,250,0.6);
+  width: 13px; height: 13px;
+}
+.pos-dot .dot-label { font-size: 10.5px; white-space: nowrap; }
+.pos-dot.wevolv .dot-label { color: var(--purple-glow); }
+
+/* Lit review */
+.lit-item {
+  padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.lit-item:last-child { border-bottom: none; }
+.lit-source {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  color: var(--purple); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+}
+.lit-item h3 { font-size: 15px; margin-bottom: 6px; }
+.lit-item p { font-size: 13.5px; color: var(--gray); margin-bottom: 0; }
+
+/* Stakeholder section */
+.stakeholder-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.chip {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 100px;
+  border: 1px solid rgba(139,92,246,0.3); color: var(--purple-glow);
+  background: rgba(139,92,246,0.08);
+}
+
+/* Appendix */
+.appendix-section { margin-bottom: 32px; }
+.appendix-section h3 { font-size: 15px; margin-bottom: 12px; }
+.appendix-list { list-style: none; padding: 0; }
+.appendix-list li { font-size: 13.5px; color: var(--gray); padding: 5px 0 5px 16px; position: relative; border-bottom: 1px solid rgba(255,255,255,0.04); }
+.appendix-list li::before { content: "→"; position: absolute; left: 0; color: var(--purple); font-size: 11px; }
+
+/* Small persona cards in appendix */
+.mini-personas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.mini-persona {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 18px 20px;
+}
+.mini-persona-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.mini-persona-role { font-size: 12px; color: var(--purple-glow); margin-bottom: 8px; }
+.mini-persona-quote { font-style: italic; font-size: 12.5px; color: var(--gray); line-height: 1.5; margin-bottom: 10px; padding-left: 10px; border-left: 2px solid rgba(139,92,246,0.3); }
+.mini-persona ul { list-style: none; padding: 0; }
+.mini-persona ul li { font-size: 12px; color: var(--gray); padding: 2px 0 2px 12px; position: relative; }
+.mini-persona ul li::before { content: "·"; position: absolute; left: 0; color: var(--purple); }
+.mini-persona-label { font-family: var(--font-display); font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-dim); margin-bottom: 4px; margin-top: 8px; }
+
+/* TOC */
+.toc-list { list-style: none; padding: 0; }
+.toc-list li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px; color: var(--gray);
+}
+.toc-list li .toc-num { font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--purple); width: 28px; flex-shrink: 0; }
+.toc-list li .toc-title { flex: 1; color: var(--white); }
+.toc-list li .toc-page { font-family: var(--font-display); font-size: 11px; color: var(--gray-dim); }
+
+/* Summary stat blocks */
+.stat-row { display: flex; gap: 14px; margin: 20px 0; }
+.stat-block {
+  flex: 1; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px 18px;
+}
+.stat-block-num {
+  font-family: var(--font-display); font-size: 32px; font-weight: 800;
+  color: var(--purple-glow); line-height: 1; margin-bottom: 4px;
+}
+.stat-block-label { font-size: 12px; color: var(--gray); }
+
+/* Design implications grid */
+.implications-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+.impl-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px;
+}
+.impl-icon { font-size: 22px; margin-bottom: 8px; }
+.impl-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.impl-body { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+/* ─── PRINT / PDF ────────────────────────────────────────── */
+@media print {
+  html { background: #0a0a0f; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { margin: 0; width: 100%; page-break-after: always; break-after: page; }
+  .cover-page { page-break-after: always; break-after: page; }
+  .divider-page { page-break-after: always; break-after: page; }
+  .insight-card, .rec-card, .persona-card { page-break-inside: avoid; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     COVER PAGE
+     ══════════════════════════════════════════════════════════ -->
+<div class="cover-page" style="padding:0;overflow:hidden;">
+  <!-- Cover hero photo -->
+  <div class="photo-hero-wrap" style="position:absolute;top:0;left:0;right:0;bottom:0;border-radius:0;margin:0;z-index:0;overflow:hidden;">
+    <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&q=80&fit=crop" 
+         alt="Athletic event" style="width:100%;height:100%;object-fit:cover;filter:brightness(0.22) saturate(0.6);">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg, rgba(10,10,15,0.85) 40%, rgba(109,63,219,0.15) 100%);"></div>
+  </div>
+  <div style="position:relative;z-index:2;display:flex;flex-direction:column;height:100%;">
+
+  <div style="padding:100px 80px;flex:1;">
+  <div class="cover-eyebrow">UX Research Report · WeVolv Platform</div>
+  <div class="cover-title">Event-Based<br>Networking in the<br>Athlete Ecosystem</div>
+  <div class="cover-subtitle">How events accelerate trust, surface opportunity, and power professional connections within the WeVolv platform.</div>
+  <div class="cover-line"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Researcher</strong> &nbsp;Maya Mosher</div>
+    <div class="cover-meta-item"><strong>Program</strong> &nbsp;Harness Projects UX Research Cohort</div>
+    <div class="cover-meta-item"><strong>Client</strong> &nbsp;WeVolv</div>
+    <div class="cover-meta-item"><strong>Year</strong> &nbsp;2026</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-confidential">WeVolv · Confidential Research</div>
+    <div class="cover-confidential">v5</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Contents</div>
+  <h2 style="margin-bottom:28px;">Table of Contents</h2>
+  <ul class="toc-list">
+    <li><span class="toc-num">01</span><span class="toc-title">Executive Summary</span><span class="toc-page">3</span></li>
+    <li><span class="toc-num">02</span><span class="toc-title">Research Question &amp; Objectives</span><span class="toc-page">4</span></li>
+    <li><span class="toc-num">03</span><span class="toc-title">Research Approach &amp; Positionality</span><span class="toc-page">5</span></li>
+    <li><span class="toc-num">04</span><span class="toc-title">Methods &amp; Limitations</span><span class="toc-page">6</span></li>
+    <li><span class="toc-num">05</span><span class="toc-title">Initial Assumptions vs. Research Findings</span><span class="toc-page">7</span></li>
+    <li><span class="toc-num">06</span><span class="toc-title">The Athlete Opportunity Ecosystem</span><span class="toc-page">8</span></li>
+    <li><span class="toc-num">07</span><span class="toc-title">Event Decision Journey</span><span class="toc-page">9</span></li>
+    <li><span class="toc-num">08</span><span class="toc-title">Key Research Insights</span><span class="toc-page">10</span></li>
+    <li><span class="toc-num">09</span><span class="toc-title">Competitive Landscape</span><span class="toc-page">13</span></li>
+    <li><span class="toc-num">10</span><span class="toc-title">Literature Review</span><span class="toc-page">14</span></li>
+    <li><span class="toc-num">11</span><span class="toc-title">Service Provider Persona</span><span class="toc-page">15</span></li>
+    <li><span class="toc-num">12</span><span class="toc-title">Event-Driven Opportunity Model</span><span class="toc-page">16</span></li>
+    
+    <li><span class="toc-num">13</span><span class="toc-title">Design Implications</span><span class="toc-page">17</span></li>
+    <li><span class="toc-num">14</span><span class="toc-title">Strategic Recommendations</span><span class="toc-page">18</span></li>
+    <li><span class="toc-num">15</span><span class="toc-title">Conclusion</span><span class="toc-page">21</span></li>
+    <li><span class="toc-num">A</span><span class="toc-title">Appendix</span><span class="toc-page">23</span></li>
+  </ul>
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">2</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 01, EXECUTIVE SUMMARY
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 01</div>
+  <h2>Executive Summary</h2>
+
+  <div class="thesis-box">
+    <div class="thesis-box-label">Central Thesis</div>
+    <p>Events are not simply a feature within an athlete networking platform, they are the infrastructure through which trust forms, relationships begin, and professional opportunity emerges. WeVolv's greatest design opportunity is to treat events as its core activation layer, not as a secondary product experience.</p>
+  </div>
+
+  <div class="section-summary">This report presents findings from a 10-week exploratory qualitative study examining how athletes evaluate professional events, and how events could serve as the foundation for professional networking within the WeVolv platform.</div>
+
+  <h3>Purpose</h3>
+  <p>The research asked: <em>How do athletes decide whether an event is worth attending, and how could events within WeVolv become a catalyst for trust, visibility, and professional opportunity?</em> Instead of looking at athletes alone, the study looked at everyone in their professional world. Athlete insights reflect both primary interviews and survey data gathered across the Harness Projects research cohort, brands, service providers, event operators, and sports media, treating events as the main connecting layer across all of them.</p>
+
+  <h3>What the Research Found</h3>
+  <p>Across stakeholder interviews and the research cohort's athlete survey data, in-person events consistently emerged as the single most powerful accelerant of professional trust. Athletes reported that shared physical presence at an event compresses months of digital relationship-building into a single evening. Events also function as informal opportunity marketplaces: brand deals, service contracts, and media relationships frequently originate at events, not through platform inboxes or cold outreach.</p>
+
+  <div class="stat-row">
+    <div class="stat-block">
+      <div class="stat-block-num">7+</div>
+      <div class="stat-block-label">Stakeholder interviews and cohort athlete surveys across 5 network roles</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block-num">5</div>
+      <div class="stat-block-label">Key insights grounded in cross-validated evidence</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-block-num">4</div>
+      <div class="stat-block-label">Strategic recommendations for product &amp; business model</div>
+    </div>
+  </div>
+
+  <h3>Implications for WeVolv</h3>
+  <p>The research points toward an event-first product design orientation, a supply-side commercial model where brands and service providers bear the platform cost rather than athletes, and a density-before-scale growth strategy. Together, these form a coherent product and business direction grounded in how athletes actually build their professional lives.</p>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">3</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 02, RESEARCH QUESTION & OBJECTIVES
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 02</div>
+  <h2>Research Question &amp; Objectives</h2>
+
+  <div class="thesis-box">
+    <div class="thesis-box-label">Central Research Question</div>
+    <p>How do athletes decide whether an event is worth attending, and how could events within WeVolv become a catalyst for trust, visibility, and professional opportunity?</p>
+  </div>
+
+  <p>This question bridges the behavioral reality of how athletes navigate their professional world and the product design opportunity available to WeVolv. Understanding the decision calculus behind event attendance unlocks design levers that go far beyond feature development.</p>
+
+  <h3 style="margin-top:24px;">Five Research Objectives</h3>
+
+  <table>
+    <thead><tr><th style="width:80px;">Objective</th><th>Focus Area</th><th>Research Goal</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">01</td><td><strong>Event Evaluation</strong></td><td>Understand what signals athletes use to decide whether to attend, and what raises or lowers perceived event value.</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">02</td><td><strong>Supply-Side Access</strong></td><td>Map how brands and service providers use events to access athletes and the commercial dynamics at play.</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">03</td><td><strong>Trust Formation</strong></td><td>Explore how professional relationships begin, develop, and turn into opportunity within athlete networks.</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">04</td><td><strong>Feature Opportunities</strong></td><td>Identify event-driven networking features for WeVolv across discovery, social context, and post-event engagement.</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">05</td><td><strong>Monetization Model</strong></td><td>Examine supply-side charging models where brands bear platform cost rather than athletes.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">4</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 03, APPROACH & POSITIONALITY
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 03</div>
+  <h2>Research Approach &amp; Positionality</h2>
+
+  <h3>Approach</h3>
+  <p>This study uses an <strong>exploratory qualitative approach</strong> grounded in network thinking. Rather than narrowing focus to a single user type, the research treats athlete professional development as a multi-stakeholder network where athletes, brands, service providers, event operators, and media organizations are all active participants with overlapping goals.</p>
+
+  <table style="margin-top:16px;">
+    <thead><tr><th>Phase</th><th>Method</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">01</td><td><strong>Ecosystem Interviews</strong></td><td>Understand motivations, behaviors, and trust dynamics across all stakeholder types</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">02</td><td><strong>Competitive Analysis</strong></td><td>Benchmark existing platforms against the specific needs surfaced in interviews</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">03</td><td><strong>Concept Prototyping</strong></td><td>Externalize design directions for early directional feedback</td></tr>
+      <tr><td style="color:var(--purple-glow);font-weight:700;">04</td><td><strong>Synthesis</strong></td><td>Map insights to product and business recommendations</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin-top:28px;">Researcher Positionality</h3>
+  <div class="section-summary">The researcher's practitioner background in athlete-centered events gave her credibility with participants and directly informed interview design.</div>
+
+  <p>Maya Mosher's professional experience includes event production at the <strong>Olympics</strong>, <strong>X Games</strong>, and <strong>ESPY Awards</strong>, as well as brand activations with <strong>vitaminwater</strong> and <strong>Red Bull</strong>. This background provided direct insight into how brands approach athlete access through event environments, and how athletes navigate those same spaces.</p>
+
+  <div class="key-insight">
+    <div class="key-insight-icon">📌</div>
+    <p><strong>Positionality note:</strong> This background informed the research lens and strengthened participant rapport, but findings were grounded in interview data and cross-validated across multiple stakeholder perspectives. Researcher assumptions were not allowed to shape conclusions.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">5</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 04, METHODS & LIMITATIONS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 04</div>
+  <h2>Methods &amp; Limitations</h2>
+
+  <div class="methods-grid">
+    <div class="method-card">
+      <div class="method-card-icon">🎙️</div>
+      <h4>Primary Research</h4>
+      <ul>
+        <li>5 semi-structured stakeholder interviews (non-athlete roles)</li>
+        <li>2 direct athlete interviews (Olympians, track &amp; field / team sports)</li>
+        <li>Athlete survey data from the Harness Projects research cohort (multiple athlete respondents)</li>
+        <li>1 physical therapist working with athletes</li>
+        <li>2 brand activation managers</li>
+        <li>1 Communications Director (gaming &amp; entertainment)</li>
+        <li>1 professional sports operator</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <div class="method-card-icon">🔍</div>
+      <h4>Competitive Analysis</h4>
+      <ul>
+        <li>LinkedIn, professional networking</li>
+        <li>Strava, athlete activity &amp; identity</li>
+        <li>Meetup, event discovery</li>
+        <li>SXSW GO, event navigation</li>
+        <li>Evaluated across 5 dimensions</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <div class="method-card-icon">📱</div>
+      <h4>Platform Review</h4>
+      <ul>
+        <li>Direct evaluation of WeVolv features</li>
+        <li>Information architecture assessment</li>
+        <li>Mapped against interview findings</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <div class="method-card-icon">✏️</div>
+      <h4>Analysis Methods</h4>
+      <ul>
+        <li>Thematic coding</li>
+        <li>Affinity synthesis</li>
+        <li>Ecosystem mapping</li>
+        <li>Concept prototyping for directional feedback</li>
+      </ul>
+    </div>
+  </div>
+
+  
+    <div class="key-insight" style="margin-top:16px;">
+      <div class="key-insight-icon">📋</div>
+      <p><strong>Note on athlete data:</strong> Athlete insights throughout this report reflect two sources: direct primary interviews conducted by the researcher with two Olympians, and athlete survey data gathered by the broader Harness Projects UX research cohort across multiple athlete respondents. Together, these provide a richer picture of athlete behavior than either source alone.</p>
+    </div>
+
+  <h3 style="margin-top:28px;">Research Limitations</h3>
+
+  <table>
+    <thead><tr><th style="width:100px;">Limitation</th><th>Description</th><th>Implication</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">Sample Size</td>
+        <td>Small interview sample reflects qualitative patterns, not statistically significant trends.</td>
+        <td>Larger-scale validation recommended before major product investment.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">Exploratory Scope</td>
+        <td>This research generates directional insights and design hypotheses; it does not confirm causality.</td>
+        <td>Findings should be treated as input to further research, not as validated design decisions.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">Prototype Testing</td>
+        <td>Concept mockups were not tested with representative user samples.</td>
+        <td>Participant reactions are directional preference data only.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">6</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 05, INITIAL ASSUMPTIONS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 05</div>
+  <h2>Initial Assumptions vs. Research Findings</h2>
+  <div class="section-summary">Four going-in assumptions were tested against the research, drawing on stakeholder interviews and the research cohort's athlete survey data. All four were meaningfully challenged.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Initial Assumption</th>
+        <th>What the Research Revealed</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Athletes attend events because of the topic or agenda content.</td>
+        <td class="assumption-finding">Attendance is driven by social proximity. Athletes attend when trusted peers or desirable connections are going, content is secondary.</td>
+      </tr>
+      <tr>
+        <td>Athletes are the primary users of event and networking platforms.</td>
+        <td class="assumption-finding">Events involve multiple stakeholders. Brands, agents, service providers, and media all show up with overlapping commercial goals.</td>
+      </tr>
+      <tr>
+        <td>Digital networking alone is sufficient to build professional relationships.</td>
+        <td class="assumption-finding">In-person interaction accelerates trust in ways digital channels cannot replicate. Face-to-face encounters are treated as relationship turning points.</td>
+      </tr>
+      <tr>
+        <td>More visibility is always better for athlete career development.</td>
+        <td class="assumption-finding">Athletes require controlled visibility. Indiscriminate exposure creates risk to their reputation, not opportunity.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-insight">
+    <div class="key-insight-icon">🔎</div>
+    <p>Every assumption pointed in the same direction: athlete professional networking is <strong>social-first</strong>, <strong>multi-stakeholder</strong>, and <strong>privacy-aware</strong>, rather than content-first, individual-facing, or publicly visible. A product designed for open discovery or individual user profiles may miss how athletes actually navigate their professional world.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">7</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 06, ATHLETE OPPORTUNITY ECOSYSTEM
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 06</div>
+  <h2>The Athlete Opportunity Ecosystem</h2>
+  <div class="section-summary">Athlete professional development does not happen in a vacuum. It lives inside a network of stakeholders where trust, visibility, and opportunity flow between connected people. Events are the main place that happens.</div>
+
+
+  <!-- Ecosystem section photo -->
+  <div class="photo-strip-wrap" style="margin-bottom:22px;">
+    <img class="photo-strip" src="https://images.unsplash.com/photo-1587280501635-68a0e82cd5ff?w=1200&q=75&fit=crop" alt="Sports event" style="max-height:160px;object-fit:cover;width:100%;">
+  </div>
+
+  <!-- Ecosystem diagram (CSS-drawn) -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:36px;margin:20px 0;text-align:center;">
+    <div style="font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:24px;">Figure 1 · Athlete Opportunity Ecosystem</div>
+
+    <!-- Outer ring -->
+    <div style="display:flex;justify-content:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;">
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--gray);">Brands &amp; Sponsors</div>
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--gray);">Agencies &amp; Agents</div>
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--gray);">Service Providers</div>
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--gray);">Sports Media</div>
+      <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:6px;padding:8px 14px;font-size:12px;color:var(--gray);">Event Operators</div>
+    </div>
+
+    <!-- Events connector row -->
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:16px;">
+      <div style="height:1px;width:80px;background:linear-gradient(90deg,transparent,rgba(139,92,246,0.4));"></div>
+      <div style="background:linear-gradient(135deg,var(--purple-dim),var(--purple));border-radius:8px;padding:10px 22px;font-family:var(--font-display);font-size:13px;font-weight:700;color:#fff;letter-spacing:0.06em;">EVENTS</div>
+      <div style="height:1px;width:80px;background:linear-gradient(90deg,rgba(139,92,246,0.4),transparent);"></div>
+    </div>
+    <div style="font-size:11px;color:var(--gray-dim);margin-bottom:16px;font-style:italic;">Primary connective layer, trust, access, and opportunity form here</div>
+
+    <!-- Athlete center -->
+    <div style="display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,rgba(139,92,246,0.2),rgba(109,63,219,0.1));border:2px solid var(--purple);font-family:var(--font-display);font-size:12px;font-weight:700;color:var(--white);">ATHLETE</div>
+
+    <div style="margin-top:20px;font-size:12px;color:var(--gray-dim);font-style:italic;">Events are the preferred access mechanism across all stakeholder types, no other channel creates the same conditions for simultaneous, multi-stakeholder trust formation.</div>
+  </div>
+
+  <p>What unifies all stakeholders is that <strong>events are the preferred access mechanism</strong>. No other channel creates the conditions for the kind of simultaneous, multi-party interaction needed for trust formation. This finding has direct implications for how WeVolv could be architected: not as a profile-first network with an events tab, but as an event-first platform with a network as its output.</p>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">8</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 07, EVENT DECISION JOURNEY
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 07</div>
+  <h2>Event Decision Journey</h2>
+
+  <!-- Event Decision Journey photo -->
+  <div class="photo-inline-wrap" style="margin-bottom:20px;">
+    <img class="photo-inline" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=1200&q=75&fit=crop" alt="Professional networking" style="height:150px;">
+    <div style="position:absolute;bottom:12px;left:16px;z-index:2;font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(167,139,250,0.7);">Event Decision Journey</div>
+  </div>
+
+  <div class="section-summary">Athletes typically do not attend events randomly. The research reveals a five-stage decision process, confirmed across the cohort's athlete surveys and primary interviews. Stage 2 is the most critical gate, if social overlap is absent, the event rarely advances further.</div>
+
+  <div class="journey-strip">
+    <div class="journey-stage">
+      <div class="journey-stage-num">Stage 01</div>
+      <div class="journey-stage-icon">📍</div>
+      <div class="journey-stage-label">Discover Event</div>
+      <div class="journey-stage-note">Primarily via peer referral, not algorithm</div>
+    </div>
+    <div class="journey-stage active">
+      <div class="journey-stage-num">Stage 02</div>
+      <div class="journey-stage-icon">👥</div>
+      <div class="journey-stage-label">Check Trusted Overlap</div>
+      <div class="journey-stage-note">Most critical gate, who else is going?</div>
+    </div>
+    <div class="journey-stage">
+      <div class="journey-stage-num">Stage 03</div>
+      <div class="journey-stage-icon">🔎</div>
+      <div class="journey-stage-label">Evaluate Legitimacy</div>
+      <div class="journey-stage-note">Host, venue, brand affiliation</div>
+    </div>
+    <div class="journey-stage">
+      <div class="journey-stage-num">Stage 04</div>
+      <div class="journey-stage-icon">💼</div>
+      <div class="journey-stage-label">Assess Opportunity</div>
+      <div class="journey-stage-note">Professional value potential</div>
+    </div>
+    <div class="journey-stage">
+      <div class="journey-stage-num">Stage 05</div>
+      <div class="journey-stage-icon">✅</div>
+      <div class="journey-stage-label">Decide to Attend</div>
+      <div class="journey-stage-note">Binary decision based on all signals</div>
+    </div>
+  </div>
+
+  <p style="margin-top:6px;font-size:12px;color:var(--gray-dim);font-style:italic;">Figure 2 · Event Decision Journey, If any stage fails, the athlete typically declines regardless of other positive factors.</p>
+
+  <h3 style="margin-top:24px;">Stage-by-Stage Analysis</h3>
+
+  <table>
+    <thead><tr><th style="width:130px;">Stage</th><th>Key Behavior</th><th>Design Implication</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">01, Discover</td>
+        <td>Discovery happens through peer referral first; platform discovery only works when social context is attached.</td>
+        <td>Surface who from a user's network flagged or registered for an event.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">02, Social Check</td>
+        <td>Checking who else is going is the <em>first</em> filter, before content, host, or brand.</td>
+        <td>Show trusted network overlap as the primary display signal, not event title.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">03, Legitimacy</td>
+        <td>Athletes scan for verified signals: known brands, quality venue, past event editions.</td>
+        <td>Enforce legitimacy requirements in event creation flows; surface verification badges prominently.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">04–05, Decide</td>
+        <td>Athletes integrate all previous signals into a final attend/decline decision.</td>
+        <td>A platform that fails Stage 2 removes the most important decision signal entirely.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="key-insight">
+    <div class="key-insight-icon">🔎</div>
+    <p>The research suggests athletes attend events based on <strong>who else is going</strong>, not the event description. Showing events without social context removes the most important signal from the athlete's view.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">9</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     DIVIDER, KEY INSIGHTS
+     ══════════════════════════════════════════════════════════ -->
+<div class="divider-page" style="position:relative;">
+  <div class="divider-photo-wrap">
+    <img class="divider-photo" src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=75&fit=crop" alt="Athlete">
+  </div>
+  <div class="divider-section-num">08</div>
+  <div class="divider-label">Section 08</div>
+  <div class="divider-line"></div>
+  <div class="divider-title">Key Research Insights</div>
+  <div class="divider-subtitle">Understanding how athletes evaluate events, form trust, and navigate the professional opportunity landscape.</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 08, KEY RESEARCH INSIGHTS (Part 1)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 08</div>
+  <h2>Key Research Insights</h2>
+
+  
+  <!-- 2-col athlete photos before insights -->
+  <div class="photo-2col">
+    <div class="photo-2col-item">
+      <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=600&q=75&fit=crop" alt="Athlete in action">
+    </div>
+    <div class="photo-2col-item">
+      <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=600&q=75&fit=crop" alt="Athletes at event">
+    </div>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-num">Insight 01 · Trust Formation</div>
+    <div class="insight-title">In-person events accelerate trust formation</div>
+    <div class="insight-body">Digital interactions, DMs, follows, comments, platform connections, build awareness but rarely create trust. Athletes described in-person events as the environment where professional relationships become real, a pattern consistent across both the research cohort's athlete surveys and primary interviews. Being in the same room creates a kind of trust that screens just cannot.  If trust forms at events, and relationships formed through trust become platform connections, event attendance becomes the primary driver of meaningful network growth on WeVolv.</div>
+    <div class="insight-evidence-label">Evidence from Research</div>
+    <div class="insight-quote">
+      "You can build in one night what might take months online."
+      <cite>,  Former Olympian</cite>
+    </div>
+    <div class="insight-body" style="margin-top:12px;">A recurring pattern across the cohort's athlete survey responses used the language of <em>"compression"</em>, events accelerate relationship timelines, not just expand networks.</div>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-num">Insight 02 · Social Proximity</div>
+    <div class="insight-title">Athletes decide to attend events based on who else is going</div>
+    <div class="insight-body">Content, topic, and brand affiliation are secondary considerations. The primary driver is social proximity: whether people the athlete trusts or aspires to connect with will be present. This was the most consistent finding across the research cohort's athlete surveys and primary athlete interviews, regardless of sport or career stage. Supply-side interviewees confirmed the same pattern, athlete attendance decisions are driven through peer networks, not event marketing materials.</div>
+    <div class="insight-evidence-label">Evidence from Research</div>
+    <div class="insight-quote">
+      Social overlap consistently emerged as the first evaluation criterion, before checking event topic, host, or brand affiliation.
+      <cite>Drawn from the research cohort's athlete surveys and supply-side interviews</cite>
+    </div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">10</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 08, KEY INSIGHTS (Part 2)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 08 · Continued</div>
+
+  <div class="insight-card">
+    <div class="insight-num">Insight 03 · Opportunity Marketplace</div>
+    <div class="insight-title">Events function as informal opportunity marketplaces</div>
+    <div class="insight-body">Events are effectively marketplaces where brand deals are initiated, service providers acquire clients, media relationships form, and sponsorship conversations begin. The informal, ambient quality of event interactions creates conditions that structured meetings rarely achieve. Athlete survey respondents in the cohort often noted underestimating the degree to which commercial stakeholders were evaluating them throughout event environments, revealing an asymmetry in awareness of the marketplace dynamic.</div>
+    <div class="insight-evidence-label">Evidence from Research</div>
+    <div class="insight-quote">
+      "No one comes for the cocktail weenies."
+      <cite>,  PR &amp; Influencer Relations Director, Gaming &amp; Entertainment</cite>
+    </div>
+    <div class="insight-body" style="margin-top:12px;">Brand and agency interviewees described events as their primary channel for initiating athlete relationships, budgeted explicitly as a business development activity.</div>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-num">Insight 04 · Legitimacy Signals</div>
+    <div class="insight-title">Legitimacy signals determine participation before content does</div>
+    <div class="insight-body">Athletes use informal cues to judge whether an event is legit: verified brand sponsorship, known athletes on guest lists, recognized venue, and evidence of prior successful event editions. Absence of these signals created skepticism that overrides all other positive factors, even relevant topic and trusted peer recommendations. Brand partners evaluate the same signals when deciding whether to invest in attending or sponsoring.</div>
+    <div class="insight-evidence-label">Evidence from Research</div>
+    <div class="insight-quote">
+      Athletes reported declining events that lacked legitimacy signals, even when the topic was relevant and trusted peers had mentioned them.
+      <cite>Drawn from the research cohort's athlete surveys and brand interviews</cite>
+    </div>
+  </div>
+
+  <div class="insight-card">
+    <div class="insight-num">Insight 05 · Controlled Visibility</div>
+    <div class="insight-title">Athletes require controlled, not maximum, visibility</div>
+    <div class="insight-body">Athletes surveyed by the research cohort consistently expressed that they are not seeking indiscriminate exposure. They want to control who can see their professional activity: event attendance, network connections, and platform engagement. Visibility to the wrong audience creates risk, premature brand association, competitive intelligence leakage, or reputational exposure before a relationship is ready. Platforms that default to full public visibility may consistently miss what athletes actually want.</div>
+    <div class="insight-evidence-label">Evidence from Research</div>
+    <div class="insight-quote">
+      A clear preference for selective professional visibility, rather than full public exposure, emerged as a recurring theme across the cohort's athlete surveys and primary interviews.
+      <cite>,  Multiple athlete participants</cite>
+    </div>
+  </div>
+
+  <div class="key-insight">
+    <div class="key-insight-icon">🔎</div>
+    <p>A consistent design direction emerges across all five insights, drawn from cohort survey data and stakeholder interviews: WeVolv may benefit most from being built around <strong>athlete agency</strong>, giving athletes meaningful control over who they see, who sees them, and what that interaction means professionally.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">11</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 09, COMPETITIVE LANDSCAPE
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 09</div>
+  <h2>Competitive Landscape</h2>
+
+  <!-- Competitive landscape photo -->
+  <div class="photo-inline-wrap" style="margin-bottom:20px;">
+    <img class="photo-inline" src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&q=75&fit=crop" alt="Networking event" style="height:160px;">
+  </div>
+
+  <div class="section-summary">No existing platform combines professional networking, event activation, and athlete-specific social context. This white space represents WeVolv's core differentiation opportunity.</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Strength</th>
+        <th>Key Limitation</th>
+        <th>Athlete-Specific</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>LinkedIn</strong></td>
+        <td>Strong professional networking; supply-side model (recruiters pay)</td>
+        <td>Not athlete-specific; event discovery is basic; no social context in event listings</td>
+        <td style="color:#f87171;">None</td>
+      </tr>
+      <tr>
+        <td><strong>Strava</strong></td>
+        <td>Strong athlete identity; activity-driven social graph</td>
+        <td>No professional networking; no event discovery; limited to athletic activity data</td>
+        <td style="color:#86efac;">Athletes only</td>
+      </tr>
+      <tr>
+        <td><strong>Meetup</strong></td>
+        <td>Strong event discovery; builded supply-side model</td>
+        <td>Weak trust signals; no professional networking; no athlete-specific features</td>
+        <td style="color:#f87171;">None</td>
+      </tr>
+      <tr>
+        <td><strong>SXSW GO</strong></td>
+        <td>Strong event navigation; attendee matching within event context</td>
+        <td>Temporary use (event-only); no persistent professional network; not athlete-specific</td>
+        <td style="color:#f87171;">None</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>WeVolv</strong></td>
+        <td>Social-first event discovery; proximity-weighted ranking; athlete network focus</td>
+        <td>Requires social graph density to function; early stage</td>
+        <td style="color:#a78bfa;font-weight:700;">Core focus</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Simple positioning map -->
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:28px;margin:22px 0;">
+    <div style="font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:18px;text-align:center;">Figure 3 · Positioning Map, Professional Networking × Event Activation</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:180px;">
+      <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+        <div style="font-size:11px;color:var(--gray-dim);">General / High Networking</div>
+        <div style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--gray);">LinkedIn</div>
+      </div>
+      <div style="background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+        <div style="font-size:11px;color:var(--purple);">Athlete / High Networking</div>
+        <div style="font-family:var(--font-display);font-size:14px;font-weight:800;color:var(--purple-glow);">← WeVolv</div>
+        <div style="font-size:10px;color:var(--purple-dim);">opportunity space</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+        <div style="font-size:11px;color:var(--gray-dim);">General / Event-Focused</div>
+        <div style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--gray);">Meetup · SXSW GO</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;">
+        <div style="font-size:11px;color:var(--gray-dim);">Athlete / Activity-Only</div>
+        <div style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--gray);">Strava</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-insight">
+    <div class="key-insight-icon">🔎</div>
+    <p>No existing platform occupies the intersection of <strong>professional networking + event activation + athlete-specific social context</strong>. This is WeVolv's white space, but capturing it requires social graph density that only emerges through a focused, geography-first growth strategy.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">13</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 10, LITERATURE REVIEW
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 10</div>
+  <h2>Literature Review</h2>
+  <div class="section-summary">Three bodies of scholarship converge on a consistent insight: physical events generate professional value that digital channels cannot replicate, but digital platforms can amplify event-based networking when they provide social context, privacy controls, and persistent relationship infrastructure.</div>
+
+  <div class="lit-item">
+    <div class="lit-source">Network Theory · Granovetter (1973)</div>
+    <h3>The Strength of Weak Ties</h3>
+    <p>Strong ties provide emotional support but limited new information. Weak ties, acquaintances and peripheral connections, provide access to new networks and novel opportunities. <strong>Events are weak-tie generators.</strong> They bring together people who would not otherwise interact, creating conditions for new professional information to flow. For WeVolv, this suggests the platform's value may lie in generating productive weak ties through event co-attendance.</p>
+  </div>
+
+  <div class="lit-item">
+    <div class="lit-source">Social Infrastructure · Amin &amp; Thrift (2002) · Boden &amp; Molotch (1994)</div>
+    <h3>Events as Social Infrastructure</h3>
+    <p>Being in the same room creates real social value that screens can't replicate. The "compulsion of proximity" explains why digital networking has not displaced professional events despite decades of investment in remote collaboration tools. Events with high interactional density consistently produce more new relationship formation than structured programming. This positions events not as <em>content</em> within a platform, but as <em>infrastructure</em>, the activation environment where platform value is actually created.</p>
+  </div>
+
+  <div class="lit-item">
+    <div class="lit-source">Digital Visibility · boyd (2010) · Marwick &amp; boyd (2011)</div>
+    <h3>Digital Networks and Context Collapse</h3>
+    <p>Digital platforms excel at maintaining existing relationships but underperform at generating new ones. Research on <strong>context collapse</strong> is particularly relevant to the controlled visibility finding in this study: athletes who manage professional reputation carefully experience context collapse as risk, not opportunity. Platform design benefits from audience-specific visibility controls rather than a single public-facing profile.</p>
+  </div>
+
+  <div style="background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.2);border-radius:8px;padding:16px 20px;margin-top:18px;">
+    <div style="font-family:var(--font-display);font-size:9px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--purple);margin-bottom:8px;">Key References</div>
+    <div style="font-size:12.5px;color:var(--gray);line-height:1.7;">
+      Granovetter, M. (1973). The strength of weak ties. &nbsp;·&nbsp; Boden, D. &amp; Molotch, H. (1994). The compulsion of proximity. &nbsp;·&nbsp; boyd, d. (2010). Social network sites as networked publics. &nbsp;·&nbsp; Marwick, A. &amp; boyd, d. (2011). I tweet honestly, I tweet passionately.
+    </div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">14</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 11, SERVICE PROVIDER PERSONA
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 11</div>
+  <h2>Service Provider Persona</h2>
+  <div class="section-summary">This persona represents the supply-side stakeholder for whom access to athlete networks carries direct economic value, and who is most likely to bear platform cost in a supply-side monetization model.</div>
+
+  <div class="persona-card">
+    <div class="persona-header">
+      <div class="persona-avatar">🎮</div>
+      <div>
+        <div class="persona-name">Mark V.</div>
+        <div class="persona-role">Communications Director · Gaming &amp; Entertainment Brand</div>
+      </div>
+    </div>
+
+    <div class="persona-quote">"If the platform had real density, athletes actually opted in, actually showing up, yes, we would pay for that access."</div>
+
+    <div class="persona-grid">
+      <div class="persona-field">
+        <div class="persona-field-label">Goals</div>
+        <ul>
+          <li>Identify athletes with genuine brand affinity for non-endemic partnerships</li>
+          <li>Build authentic relationships before formal partnership conversations</li>
+          <li>Attend or create events that attract the right athlete caliber</li>
+          <li>Justify partnership spend with audience overlap data</li>
+        </ul>
+      </div>
+      <div class="persona-field">
+        <div class="persona-field-label">Pain Points</div>
+        <ul>
+          <li>Cold outreach to athletes is inefficient and rarely converts</li>
+          <li>No way to find athletes with genuine gaming or entertainment interest</li>
+          <li>Event attendance doesn't persist into a professional relationship</li>
+          <li>Platform tools built for athletes, not for brands seeking access</li>
+        </ul>
+      </div>
+      <div class="persona-field">
+        <div class="persona-field-label">Opportunities</div>
+        <ul>
+          <li>Pay for verified event creation with athlete discovery reach</li>
+          <li>Access intent signals showing athletes opted into brand categories</li>
+          <li>Post-event analytics: who attended, connections formed</li>
+          <li>Warm introduction help after shared event attendance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="key-insight" style="margin-top:22px;">
+    <div class="key-insight-icon">💡</div>
+    <p>This persona reinforces a core research finding: <strong>access to athlete networks has measurable economic value</strong> to brands and service providers. A platform that makes that access legible, curated, and persistent creates a compelling supply-side monetization case, without charging athletes for the platform itself.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">15</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 12, EVENT-DRIVEN OPPORTUNITY MODEL
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 12</div>
+  <h2>Event-Driven Athlete Opportunity Model</h2>
+  <div class="section-summary">This synthesis model connects network research, behavioral insights from interviews, and platform strategy into a four-stage framework explaining how events generate professional value.</div>
+
+  <table>
+    <thead><tr><th style="width:60px;">Stage</th><th style="width:180px;">Layer</th><th>What It Means for WeVolv</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">01</td>
+        <td><strong>🌐 Ecosystem Activation</strong></td>
+        <td>Events do not exist on their own. They happen inside a network where brands, providers, and media are already looking for ways to connect with athletes. WeVolv could serve as the activation layer that makes this network clear and easy to navigate for the athlete.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">02</td>
+        <td><strong>🗺️ Decision Journey Support</strong></td>
+        <td>Platform features could mirror the natural athlete decision journey: surfacing social overlap first, displaying legitimacy signals prominently, and making opportunity context visible, in that order.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">03</td>
+        <td><strong>💡 Trust Infrastructure</strong></td>
+        <td>Events generate trust → trust generates relationships → relationships generate opportunity. The platform can capture trust formation at the moment it occurs and convert it into persistent platform value through connection prompts and follow-up help.</td>
+      </tr>
+      <tr>
+        <td style="color:var(--purple-glow);font-weight:700;">04</td>
+        <td><strong>🚀 Opportunity Capture</strong></td>
+        <td>The final stage is where a relationship formed at an event becomes a commercial or professional transaction. WeVolv could support this through introduction help and verified opportunity signals.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="thesis-box" style="margin-top:24px;">
+    <div class="thesis-box-label">Model Thesis</div>
+    <p>Events are not features within an athlete networking platform. They are activation environments where the platform's core value proposition, trust-based professional connection, is actually created. Platform design may benefit most from being oriented around the event, not the profile.</p>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">16</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 14, DESIGN IMPLICATIONS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 13</div>
+  <h2>Design Implications</h2>
+  <div class="section-summary">Research findings translate into four design directions that shape WeVolv's interface architecture, event creation flows, and onboarding experience.</div>
+
+  <div class="implications-grid">
+    <div class="impl-card">
+      <div class="impl-icon">👥</div>
+      <div class="impl-title">Social Context in Event Discovery</div>
+      <div class="impl-body">The event discovery interface could lead with social context, who from the athlete's verified network is already registered or interested. This is the primary decision signal and may benefit from appearing before event title, description, or brand association.</div>
+    </div>
+    <div class="impl-card">
+      <div class="impl-icon">✅</div>
+      <div class="impl-title">Legitimacy Signals Throughout</div>
+      <div class="impl-body">Event listings could display a standardized set of legitimacy signals: verified organizer status, associated brands or sponsors, venue confirmation, and confirmed notable attendees. Event creation flows could require these elements before publication.</div>
+    </div>
+    <div class="impl-card">
+      <div class="impl-icon">🔒</div>
+      <div class="impl-title">Athlete-Controlled Visibility</div>
+      <div class="impl-body">Athlete profiles and event activity could include strong, easy-to-use visibility controls. Offering tiered visibility (self only, verified connections, all verified users) gives athletes meaningful agency. A network-level default rather than full-public visibility may better match athlete preferences.</div>
+    </div>
+    <div class="impl-card">
+      <div class="impl-icon">🔄</div>
+      <div class="impl-title">Events as Primary Entry Points</div>
+      <div class="impl-body">Events could serve as the primary onboarding pathway rather than profile completion. New users directed immediately to discover and register for events may find value faster, with connection prompts triggered by co-attendance rather than cold browse.</div>
+    </div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">18</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     DIVIDER, STRATEGIC RECOMMENDATIONS
+     ══════════════════════════════════════════════════════════ -->
+<div class="divider-page" style="position:relative;">
+  <div class="divider-photo-wrap">
+    <img class="divider-photo" src="https://images.unsplash.com/photo-1552581234-26160f608093?w=800&q=75&fit=crop" alt="Professional meeting">
+  </div>
+  <div class="divider-section-num">14</div>
+  <div class="divider-label">Section 14</div>
+  <div class="divider-line"></div>
+  <div class="divider-title">Strategic Recommendations</div>
+  <div class="divider-subtitle">Four product and business directions for WeVolv, grounded in what research participants described about how they actually live and work.</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 15, RECOMMENDATIONS (1 & 2)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 14</div>
+  <h2>Strategic Recommendations</h2>
+
+  <div class="rec-card">
+    <div class="rec-num">Recommendation 01</div>
+    <div class="rec-title">Proximity-Weighted Event Discovery</div>
+    <div class="rec-what">Redesign the event discovery experience so that social overlap with the athlete's verified network serves as the primary ranking and display signal. Before showing event details, the platform shows who from the user's network is attending. This requires a verified identity system, a strong social graph built from real-world athlete networks, and an event listing format that prioritizes attendee information over agenda content.</div>
+    <div class="rec-why-label">Why It Matters</div>
+    <div class="rec-why">Athletes evaluate events primarily based on who they trust will attend, not the topic, brand, or content. A discovery surface that mirrors this behavior gives WeVolv a structurally different value proposition from every competitor.</div>
+    <div class="rec-link-label">Connected to Research</div>
+    <div class="rec-link">Insight 02 (Social Proximity) · Insight 04 (Legitimacy Signals) · Event Decision Journey, Stage 2</div>
+
+    <div style="background:rgba(139,92,246,0.07);border:1px solid rgba(139,92,246,0.18);border-radius:8px;padding:14px 16px;margin-top:14px;font-size:13px;color:var(--gray);font-family:var(--font-display);">
+      <div style="font-size:10px;color:var(--purple);font-weight:700;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:8px;">Event Listing Concept</div>
+      <div style="font-size:14px;color:var(--white);font-weight:700;margin-bottom:4px;">Athlete Summit NYC, Spring 2026</div>
+      <div style="font-size:12px;color:var(--purple-glow);">● 5 from your network attending · Marcus W., Tanya R. +3</div>
+      <div style="font-size:12px;color:var(--gray-dim);margin-top:4px;">Apr 14 · Hosted by Adidas &amp; WME Sports · <span style="color:#86efac;">Verified Event ✓</span></div>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-num">Recommendation 02</div>
+    <div class="rec-title">Monetize the Supply Side</div>
+    <div class="rec-what">Build a commercial model where brands, agencies, service providers, and event operators pay for tools that help athlete access, rather than charging athletes directly. This aligns with the research finding that commercial stakeholders already budget events as a business development activity and have showd willingness to pay for curated, opted-in athlete access.</div>
+    <div class="rec-why-label">Why It Matters</div>
+    <div class="rec-why">Charging athletes creates platform friction for the people whose presence creates value. Charging the supply side aligns cost with those who derive commercial benefit, while keeping WeVolv free for athletes, accelerating network density.</div>
+    <div class="rec-link-label">Connected to Research</div>
+    <div class="rec-link">Insight 03 (Opportunity Marketplace) · Service Provider Persona (Mark V.) · Brand interview findings</div>
+
+    <div class="rec-sub-items">
+      <div class="rec-sub-item"><h4>Verified Event Creation</h4><p>Brands pay to create verified events with direct athlete discovery reach</p></div>
+      <div class="rec-sub-item"><h4>Athlete Targeting Tools</h4><p>Brand-facing analytics to reach athletes by sport, tier, and activity level</p></div>
+      <div class="rec-sub-item"><h4>Post-Event Analytics</h4><p>Event performance reporting: attendance, connections made, engagement metrics</p></div>
+    </div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">19</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 15, RECOMMENDATIONS (3 & 4)
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 14 · Continued</div>
+
+  <div class="rec-card">
+    <div class="rec-num">Recommendation 03</div>
+    <div class="rec-title">Build Density Before Scale</div>
+    <div class="rec-what">Proximity-weighted event discovery only works when the social graph has density. A platform with athletes distributed thinly across many sports and cities may not generate the social overlap required for the discovery model to create value. Focus initial growth on one sport vertical and one geographic market, build the density needed for discovery to produce meaningful overlap before expanding.</div>
+    <div class="rec-why-label">Why It Matters</div>
+    <div class="rec-why">A thin social graph produces empty "who else is going" signals, eliminating WeVolv's primary differentiator at the moment of first impression. Density in a single vertical validates the core mechanic before committing to broader expansion.</div>
+    <div class="rec-link-label">Connected to Research</div>
+    <div class="rec-link">Insight 05 (Controlled Visibility) · Competitive Analysis (Strava's athlete-specific depth) · Network Theory (weak ties require minimum density)</div>
+
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin-top:14px;">
+      <div style="font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--purple);margin-bottom:12px;">Illustrative Density Growth Model</div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);flex-wrap:wrap;">
+        <span style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:6px;padding:6px 14px;color:var(--white);font-weight:700;">1 Sport Vertical</span>
+        <span style="color:var(--purple);">→</span>
+        <span style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:6px;padding:6px 14px;color:var(--white);font-weight:700;">1 City Market</span>
+        <span style="color:var(--purple);">→</span>
+        <span style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);border-radius:6px;padding:6px 14px;color:var(--white);font-weight:700;">150+ Connected Athletes</span>
+        <span style="color:var(--purple);">→</span>
+        <span style="background:rgba(139,92,246,0.25);border:1px solid var(--purple);border-radius:6px;padding:6px 14px;color:var(--purple-glow);font-weight:700;">Discovery Works</span>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--gray-dim);font-style:italic;">Then expand to adjacent verticals and markets.</div>
+    </div>
+  </div>
+
+  <div class="rec-card">
+    <div class="rec-num">Recommendation 04</div>
+    <div class="rec-title">Design the Post-Event Retention Loop</div>
+    <div class="rec-what">The post-event experience is an underexplored opportunity. If events are where trust forms and relationships begin, designing an intentional post-event flow can convert warm in-person moments into lasting platform engagement. Relationships formed at events are warmest immediately afterward, the platform should act there.</div>
+    <div class="rec-why-label">Why It Matters</div>
+    <div class="rec-why">Without a post-event engagement mechanism, WeVolv captures the discovery and attendance behavior but misses the moment of highest relationship potential. This is the conversion point between event attendance and long-term platform retention.</div>
+    <div class="rec-link-label">Connected to Research</div>
+    <div class="rec-link">Insight 01 (Trust Acceleration) · Event-Driven Opportunity Model Stage 3 (Trust Infrastructure)</div>
+
+    <div class="rec-sub-items">
+      <div class="rec-sub-item">
+        <h4>🤝 Connection Surfacing</h4>
+        <p>"You crossed paths with 4 people at this event. Connect now?"</p>
+      </div>
+      <div class="rec-sub-item">
+        <h4>💬 Follow-Up Prompts</h4>
+        <p>Contextual nudges to continue conversations started at the event</p>
+      </div>
+      <div class="rec-sub-item">
+        <h4>📊 Opportunity Signals</h4>
+        <p>Surface relevant brand opportunities from connections made at the event</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">20</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SEC 16, CONCLUSION
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Section 15</div>
+  <h2>Conclusion</h2>
+
+  <div class="thesis-box">
+    <div class="thesis-box-label">Research Thesis</div>
+    <p>Events are environments where trust forms, relationships begin, and professional opportunity emerges. They are not a feature within an athlete networking platform, they are the infrastructure through which the entire athlete professional network operates.</p>
+  </div>
+
+  <p>This research shows that the dominant logic of professional networking platforms does not map onto how athletes actually build their professional lives, and that events may be the essential missing layer in current platform design.</p>
+
+  <p>WeVolv occupies a genuinely interesting position in this landscape. No existing platform combines professional networking, event activation, and athlete-specific social context. The research suggests there is a significant opportunity to become the platform that makes the athlete professional network more clear and easy to navigate, not through a broader feature set, but through a more focused, event-first design orientation.</p>
+
+  <p>Pursuing this direction would likely require three things working in concert: an event-first product architecture where events are the primary interaction surface, not a secondary feature; a supply-side commercial model where brands and service providers bear the platform cost; and a density-before-scale growth strategy that validates the core mechanic in one vertical before expanding.</p>
+
+  <p>The four recommendations in this report are offered as a starting point for that conversation, grounded in what research participants described about how they actually live and work, and in what scholarship on trust, networks, and social infrastructure has builded about why events create value that digital channels cannot replace.</p>
+
+  <div style="margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.06);">
+    <h3>Future Research Directions</h3>
+    <table>
+      <thead><tr><th style="width:120px;">Priority</th><th>Direction</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--purple-glow);font-weight:700;">High</td><td><strong>Larger Athlete Sample</strong></td><td>Quantitative validation of qualitative patterns identified here</td></tr>
+        <tr><td style="color:var(--purple-glow);font-weight:700;">High</td><td><strong>Prototype Testing</strong></td><td>Test proximity-weighted discovery with representative athletes via high-fidelity prototypes</td></tr>
+        <tr><td style="color:var(--purple-glow);font-weight:700;">Medium</td><td><strong>Longitudinal Trust Tracking</strong></td><td>Track relationship formation from event co-attendance to professional opportunity, build causal evidence for the trust-to-opportunity model</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">22</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APPENDIX A, INTERVIEW QUESTIONS & PARTICIPANTS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Appendix A</div>
+  <h2>Interview Questions &amp; Participant Roles</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;">
+    <div>
+      <h3 style="margin-bottom:14px;">For Athletes</h3>
+      <ul class="appendix-list">
+        <li>Can you describe a recent event you attended and one you declined? What drove each decision?</li>
+        <li>When you hear about an event, what is the first thing you check?</li>
+        <li>How have your most valuable professional relationships started?</li>
+        <li>What makes an event feel worth your time?</li>
+        <li>How do you think about your professional visibility and who should be able to see what you're doing?</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px;">For Brand Partners</h3>
+      <ul class="appendix-list">
+        <li>Why do brands want to partner with athletes vs. traditional influencers?</li>
+        <li>What makes an influencer or athlete platform valuable enough to pay for?</li>
+        <li>What is more effective for relationship-building: digital outreach or in-person events? Why?</li>
+        <li>What signals tell you an event will attract the right room?</li>
+        <li>What do you invest to secure high-profile athlete attendance at your events?</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px;">For Non-Endemic Brand Sponsors</h3>
+      <ul class="appendix-list">
+        <li>How do you currently use events to connect with athletes?</li>
+        <li>What would a platform need to offer for you to pay for athlete event access?</li>
+        <li>What signals tell you an event is worth your time or sponsorship investment?</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:14px;">For Event Operators</h3>
+      <ul class="appendix-list">
+        <li>How do you currently attract and manage athlete attendance at your events?</li>
+        <li>What tools, if any, do you use for event-based networking or RSVP management?</li>
+        <li>What would make an event platform meaningfully more useful for your work?</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px;margin-bottom:14px;">Interview Participant Roles</h3>
+  <div class="stakeholder-chips">
+    <div class="chip">2 Direct Athlete Interviews</div>
+    <div class="chip">1 × Physical Therapist</div>
+    <div class="chip">1 × PR &amp; Comms Director</div>
+    <div class="chip">2 × Brand Activation Managers</div>
+    <div class="chip">1 × Sports Operator</div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">23</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APPENDIX B, RESEARCH PERSONAS
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Appendix B</div>
+  <h2>Research Personas</h2>
+  <div class="section-summary">Four personas representing key network roles. The Mark V. persona (supply-side) is expanded in Section 11.</div>
+
+  <div class="mini-personas">
+    <div class="mini-persona">
+      <div class="mini-persona-name">🏅 Jordan T.</div>
+      <div class="mini-persona-role">The Rising Athlete · Early Career</div>
+      <div class="mini-persona-quote">"I want to be seen by the right people, not everyone."</div>
+      <div class="mini-persona-label">Goals</div>
+      <ul><li>Build professional network selectively</li><li>Learn from peers at events</li><li>Controlled visibility to right stakeholders</li></ul>
+      <div class="mini-persona-label">Pain Points</div>
+      <ul><li>Hard to evaluate event legitimacy without insider knowledge</li><li>Unsure who can see their professional activity</li></ul>
+    </div>
+
+    <div class="mini-persona">
+      <div class="mini-persona-name">🥇 Marcus R.</div>
+      <div class="mini-persona-role">The Established Pro · Mid-Senior Career</div>
+      <div class="mini-persona-quote">"My time is the most valuable currency I have."</div>
+      <div class="mini-persona-label">Goals</div>
+      <ul><li>Highly curated access to quality events</li><li>Exclusive, trust-gated environments</li><li>See who's attending before committing</li></ul>
+      <div class="mini-persona-label">Pain Points</div>
+      <ul><li>No efficient way to see trusted network overlap</li><li>Too many low-signal event invitations</li></ul>
+    </div>
+
+    <div class="mini-persona">
+      <div class="mini-persona-name">🎮 Mark V.</div>
+      <div class="mini-persona-role">Non-Endemic Brand Activator · Comms Director</div>
+      <div class="mini-persona-quote">"If the platform had real density, yes, we would pay."</div>
+      <div class="mini-persona-label">Goals</div>
+      <ul><li>Identify athletes with genuine brand affinity</li><li>Build relationships before formal pitches</li><li>Justify partnership spend with data</li></ul>
+      <div class="mini-persona-label">Pain Points</div>
+      <ul><li>Cold outreach rarely converts</li><li>No platform built for supply-side access</li></ul>
+    </div>
+
+    <div class="mini-persona">
+      <div class="mini-persona-name">🎓 Dana C.</div>
+      <div class="mini-persona-role">The Event Operator · Sports Activation Producer</div>
+      <div class="mini-persona-quote">"I need to know who is coming and why."</div>
+      <div class="mini-persona-label">Goals</div>
+      <ul><li>Attract high-caliber athletes to events</li><li>Efficient RSVP management and analytics</li><li>Post-event relationship continuation</li></ul>
+      <div class="mini-persona-label">Pain Points</div>
+      <ul><li>No platform for reaching opted-in athletes</li><li>Relationship building ends when event ends</li></ul>
+    </div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">24</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     APPENDIX C, CONCEPT PROTOTYPES
+     ══════════════════════════════════════════════════════════ -->
+<div class="page">
+  <div class="section-label">Appendix C</div>
+  <h2>Concept Prototype Screens</h2>
+  <div class="section-summary">Early-stage concept mockups illustrating two core screens: proximity-weighted event discovery and event-linked group chats.</div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:20px 0;">
+    <!-- Screen A mockup -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+      <div style="background:#1a1a26;padding:12px 16px;border-bottom:1px solid var(--border);">
+        <div style="font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--purple);">Screen A · Events Discovery Feed</div>
+      </div>
+      <div style="padding:16px;">
+        <div style="font-size:12px;color:var(--gray-dim);margin-bottom:12px;">Rank: 1</div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:11px;font-weight:700;color:var(--red);margin-bottom:4px;">RED BULL</div>
+          <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px;">Charity Soccer Match</div>
+          <div style="font-size:11px;color:var(--purple-glow);margin-bottom:4px;">● Trusted Network Overlap</div>
+          <div style="font-size:11px;color:var(--gray-dim);">Sat, April 27 · 22 of 30 spots filled</div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:11px;font-weight:700;color:var(--gray);margin-bottom:4px;">CLIMBING CO.</div>
+          <div style="font-size:13px;font-weight:700;color:var(--white);margin-bottom:4px;">Climbing Challenge &amp; Workshop</div>
+          <div style="font-size:11px;color:var(--purple-glow);margin-bottom:4px;">● Trusted Network Overlap</div>
+          <div style="font-size:11px;color:var(--gray-dim);">Fri, May 3 · 13 of 30 spots filled</div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--gray-dim);font-style:italic;">Events ranked by network overlap, not recency or brand spend.</div>
+      </div>
+    </div>
+
+    <!-- Screen B mockup -->
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+      <div style="background:#1a1a26;padding:12px 16px;border-bottom:1px solid var(--border);">
+        <div style="font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--purple);">Screen B · Event-Linked Group Chats</div>
+      </div>
+      <div style="padding:16px;">
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+          <div style="font-size:16px;">🏅</div>
+          <div><div style="font-size:13px;font-weight:700;color:var(--white);">LA28 Olympians</div><div style="font-size:11px;color:var(--gray);">Hunter: New gold medal goals?</div></div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+          <div style="font-size:16px;">⚽</div>
+          <div><div style="font-size:13px;font-weight:700;color:var(--white);">Charity Soccer by Red Bull</div><div style="font-size:11px;color:var(--gray);">Danika: Pitch details just shared...</div></div>
+        </div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:flex-start;">
+          <div style="font-size:16px;">💉</div>
+          <div><div style="font-size:13px;font-weight:700;color:var(--white);">Recover &amp; Recharge</div><div style="font-size:11px;color:var(--gray);">James: Any nutrition specialists joining...</div></div>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:var(--gray-dim);font-style:italic;">Each event spawns a group chat, enabling pre-event relationship building.</div>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--gray);font-style:italic;text-align:center;margin-top:4px;">Figure 5 · Concept Prototype Screens, Screen A shows proximity-weighted event discovery; Screen B shows event-linked group chats enabling pre-event networking. Both reflect the WeVolv app aesthetic.</p>
+
+  <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.06);text-align:center;">
+    <div style="font-family:var(--font-display);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gray-dim);margin-bottom:6px;">End of Report</div>
+    <div style="font-family:var(--font-display);font-size:12px;color:var(--gray-dim);">WeVolv · Harness Projects UX Research Cohort · 2026</div>
+  </div>
+
+  <div class="page-footer-brand">WeVolv · UX Research Report</div>
+  <div class="page-number">25</div>
+</div>
+
+</body>
+</html>
